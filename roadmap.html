@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Engineer Roadmap</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --card-bg: #020617;
+            --accent-start: #38bdf8;
+            --accent-mid: #818cf8;
+            --accent-end: #c084fc;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border-color: #334155;
+            --success-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(to bottom, #020617, transparent);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        /* Timeline Styles */
+        .roadmap-container {
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        /* Glowing Track */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 1rem;
+            bottom: 1rem;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-start), var(--accent-mid), var(--accent-end));
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        .topic-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-mid);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .topic-card.active {
+            border-color: var(--accent-end);
+            background: #172033;
+            transform: translateX(10px);
+        }
+
+        /* Timeline Dot */
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem; /* Center over the timeline track */
+            top: 1.8rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--bg-color);
+            border: 3px solid var(--accent-mid);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .topic-card:hover::before, .topic-card.active::before {
+            background: var(--accent-end);
+            border-color: var(--text-main);
+            box-shadow: 0 0 10px var(--accent-end);
+            scale: 1.2;
+        }
+
+        .topic-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-brief {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Detail Panel Styles */
+        .detail-wrapper {
+            position: relative;
+        }
+
+        .detail-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: sticky;
+            top: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.3s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-dim);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        .detail-content {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .detail-content.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-start);
+            margin-bottom: 0.5rem;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-start);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-end);
+            border-radius: 50%;
+        }
+
+        .tools-list, .materials-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tools-list li {
+            display: inline-block;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-mid);
+        }
+
+        .materials-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .materials-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--text-dim);
+        }
+
+        .action-btn {
+            margin-top: auto;
+            background: var(--text-main);
+            color: var(--bg-color);
+            border: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-start);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Zero to Backend Engineer</h1>
+        <p style="color: var(--text-dim)">Interactive learning roadmap. Select a topic to explore details.</p>
+    </header>
+
+    <main class="container">
+        <!-- Left: Roadmap Timeline -->
+        <div class="roadmap-container">
+            <div class="timeline" id="timeline">
+                <!-- Cards injected by JS -->
+            </div>
+        </div>
+
+        <!-- Right: Drill-down Details -->
+        <div class="detail-wrapper">
+            <div class="detail-panel" id="detailPanel">
+                
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">🗺️</div>
+                    <h3>Select a Topic</h3>
+                    <p>Click on any milestone from the timeline on the left to view the curriculum, recommended tools, and estimated completion time.</p>
+                </div>
+
+                <div class="detail-content" id="detailContent">
+                    <div class="detail-header">
+                        <div class="time-badge" id="detailTime">⏱️ 2 Weeks</div>
+                        <h2 class="detail-title" id="detailTitle">Internet Fundamentals</h2>
+                        <p style="color: var(--text-dim)" id="detailDesc">Understand how the web works underneath the browser.</p>
+                    </div>
+
+                    <h3 class="section-title">Recommended Tools & Tech</h3>
+                    <ul class="tools-list" id="toolsList">
+                        <!-- Tools injected here -->
+                    </ul>
+
+                    <h3 class="section-title">Key Learning Materials</h3>
+                    <ul class="materials-list" id="materialsList">
+                        <!-- Materials injected here -->
+                    </ul>
+
+                    <a href="#" class="action-btn">Mark as Completed</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const roadmapData = [
+            {
+                id: "step-1",
+                title: "Internet Fundamentals",
+                brief: "How the web works, HTTP, DNS, Hosting",
+                time: "1 - 2 Weeks",
+                desc: "Before writing code, it's crucial to understand how the internet functions. You will learn the journey of a web request from browser to server and back.",
+                tools: ["Browsers", "DNS", "HTTP/HTTPS", "Domain Names"],
+                materials: [
+                    "What is a Domain Name and Hosting?",
+                    "How DNS works in detail",
+                    "HTTP Requests and Responses",
+                    "Status Codes (200, 404, 500)"
+                ]
+            },
+            {
+                id: "step-2",
+                title: "OS & Terminal Basics",
+                brief: "Command Line, OS concepts, Memory",
+                time: "1 Week",
+                desc: "Backend engineers live in the terminal. Learn how to navigate the file system, manage permissions, and understand basic operating system concepts.",
+                tools: ["Bash/Zsh", "Linux Basics", "SSH", "Process Management"],
+                materials: [
+                    "Basic Terminal Commands (cd, ls, grep)",
+                    "Understanding Standard In/Out/Error",
+                    "Environment Variables",
+                    "SSH Keys and Remote Connections"
+                ]
+            },
+            {
+                id: "step-3",
+                title: "Backend Language",
+                brief: "Pick one: Node.js, Python, or Go",
+                time: "4 - 6 Weeks",
+                desc: "Choose a primary programming language to build your backend logic. Focus on mastering its syntax, standard libraries, and asynchronous paradigms.",
+                tools: ["Node.js", "Python", "Go", "TypeScript"],
+                materials: [
+                    "Syntax, Data Structures, and Loops",
+                    "File I/O and Network Requests",
+                    "Package Managers (npm, pip, go mod)",
+                    "Error Handling and Debugging"
+                ]
+            },
+            {
+                id: "step-4",
+                title: "Version Control",
+                brief: "Git, GitHub, Branching strategies",
+                time: "1 Week",
+                desc: "Learn how to track changes, collaborate with others, and manage your codebase history using Git.",
+                tools: ["Git", "GitHub", "GitLab"],
+                materials: [
+                    "Init, Commit, Push, Pull",
+                    "Branching and Merging",
+                    "Resolving Merge Conflicts",
+                    "Pull Request Workflow"
+                ]
+            },
+            {
+                id: "step-5",
+                title: "Relational Databases",
+                brief: "PostgreSQL, MySQL, Database Design",
+                time: "3 - 4 Weeks",
+                desc: "Data is the core of backend engineering. Learn how to structure relational data, write efficient queries, and ensure data integrity.",
+                tools: ["PostgreSQL", "MySQL", "DBeaver", "Prisma/Sequelize"],
+                materials: [
+                    "Basic SQL (SELECT, INSERT, UPDATE, JOIN)",
+                    "Normalization (1NF, 2NF, 3NF)",
+                    "Indexes and Performance Optimization",
+                    "ACID Properties and Transactions"
+                ]
+            },
+            {
+                id: "step-6",
+                title: "APIs & Communication",
+                brief: "RESTful principles, JSON, GraphQL",
+                time: "3 Weeks",
+                desc: "Build the interface that frontends and other services will use to communicate with your server.",
+                tools: ["Express/FastAPI", "Postman", "Swagger", "REST/GraphQL"],
+                materials: [
+                    "REST Architectural Constraints",
+                    "Designing clear API Endpoints",
+                    "Authentication strategies (JWT, OAuth)",
+                    "Rate Limiting and Pagination"
+                ]
+            },
+            {
+                id: "step-7",
+                title: "Deployment & CI/CD",
+                brief: "Docker, Cloud Platforms, Actions",
+                time: "3 Weeks",
+                desc: "Take your application from your local machine and make it available to the world securely and reliably.",
+                tools: ["Docker", "GitHub Actions", "AWS/Render/VPS", "Nginx"],
+                materials: [
+                    "Containerizing apps with Docker",
+                    "Setting up automated testing (CI)",
+                    "Reverse Proxies and SSL Certificates",
+                    "Basic Cloud Server Provisioning"
+                ]
+            }
+        ];
+
+        function initRoadmap() {
+            const timeline = document.getElementById('timeline');
+            
+            roadmapData.forEach((step, index) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.id = step.id;
+                
+                card.innerHTML = `
+                    <div class="topic-title">${index + 1}. ${step.title}</div>
+                    <div class="topic-brief">${step.brief}</div>
+                `;
+
+                card.onclick = () => showDetail(step.id);
+                timeline.appendChild(card);
+            });
+        }
+
+        function showDetail(stepId) {
+            // Update Active State on timeline
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.getElementById(stepId).classList.add('active');
+
+            // Find Data
+            const data = roadmapData.find(s => s.id === stepId);
+
+            // Toggle Visibility
+            document.getElementById('emptyState').style.display = 'none';
+            const detailContent = document.getElementById('detailContent');
+            detailContent.classList.remove('show');
+            
+            // Short timeout to restart animation
+            setTimeout(() => {
+                // Populate Data
+                document.getElementById('detailTitle').textContent = data.title;
+                document.getElementById('detailTime').textContent = `⏱️ Est: ${data.time}`;
+                document.getElementById('detailDesc').textContent = data.desc;
+
+                const toolsList = document.getElementById('toolsList');
+                toolsList.innerHTML = data.tools.map(tool => `<li>${tool}</li>`).join('');
+
+                const materialsList = document.getElementById('materialsList');
+                materialsList.innerHTML = data.materials.map(mat => `<li>${mat}</li>`).join('');
+
+                detailContent.classList.add('show');
+            }, 50);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initRoadmap);
+
+    </script>
+</body>
+</html>
